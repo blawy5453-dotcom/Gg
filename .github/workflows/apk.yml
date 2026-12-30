@@ -9,6 +9,6 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: unzip -o project.zip && gradle assembleDebug
+      - run: unzip -o project.zip && sed -i 's/web.getDecorView()/getWindow().getDecorView()/' app/src/main/java/com/strikeball/game/MainActivity.java && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: StrikerBall-APK, path: app/build/outputs/apk/debug/app-debug.apk }
